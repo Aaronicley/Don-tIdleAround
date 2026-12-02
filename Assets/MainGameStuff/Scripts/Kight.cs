@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Kight : MonoBehaviour
 {
-    [SerializeField] int _damage = 1;
+    [SerializeField] public int _damage = 1;
     [SerializeField] float _attackInterval = 1.0f;
 
     public Goblin _currentTarget;

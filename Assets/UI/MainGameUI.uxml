@@ -2,4 +2,8 @@
     <ui:VisualElement name="Container" style="flex-grow: 1;">
         <ui:Button text="Retry Boss" name="retryBossButton" style="background-color: rgb(255, 234, 0); border-top-width: 4px; border-right-width: 4px; border-bottom-width: 4px; border-left-width: 4px; margin-top: 100px; margin-right: 800px; margin-left: 800px; margin-bottom: 100px; font-size: 50px;"/>
     </ui:VisualElement>
+    <ui:VisualElement picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
+        <ui:Image source="project://database/Assets/MainGameStuff/Sprites/Kight.png?fileID=2800000&amp;guid=aedf4f5483b6d874a8d4c777f199259e&amp;type=3#Kight" style="width: 378px;"/>
+        <ui:Image source="project://database/Assets/MainGameStuff/Sprites/Archer.png?fileID=2800000&amp;guid=0bab198023b91304aa075dbe7ac4024c&amp;type=3#Archer" style="width: 378px;"/>
+    </ui:VisualElement>
 </ui:UXML>

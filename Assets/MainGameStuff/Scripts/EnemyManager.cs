@@ -21,6 +21,8 @@ public class EnemyManager : MonoBehaviour
     [SerializeField]public List<Kight> _Heros = new List<Kight>();
 
     [SerializeField]public PlyerGold _ToGoToGold;
+
+    [SerializeField] public GameHudController _UIController;
         
 
     private Goblin _CurrentActiveEnemy; 
@@ -36,10 +38,6 @@ public class EnemyManager : MonoBehaviour
     private bool _farmingModeActive = false;
     void Start()
     {
-        if (retryBossButton != null)
-        {
-            retryBossButton.SetActive(false);
-        }
         SpawnEnemy();
     }
 
@@ -127,11 +125,9 @@ public class EnemyManager : MonoBehaviour
         wave = Mathf.Max(1, wave - 1);
         _farmingModeActive = true;
         
-        if(retryBossButton != null)
-        {
-            retryBossButton.SetActive(true);
-        }
+
         SpawnEnemy();
+        _UIController.EnableButton();
     }
 
     public void RetryBoss()
@@ -140,16 +136,14 @@ public class EnemyManager : MonoBehaviour
 
         _farmingModeActive = false;
         
-        if(retryBossButton != null)
-        {
-            retryBossButton.SetActive(false);
-        }
+
         if(_CurrentActiveEnemy != null)
         {
             Destroy(_CurrentActiveEnemy.gameObject);
         }
         wave++;
         SpawnEnemy();
+        _UIController.DisableButton();
                 
     }
 
