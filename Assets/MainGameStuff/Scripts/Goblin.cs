@@ -5,6 +5,7 @@ public class Goblin : MonoBehaviour
     [SerializeField] public int _MaxHealth = 10 ; 
     [SerializeField] int _Gold = 1;
     [SerializeField] public PlyerGold _playergold;
+    [SerializeField] public GameHudController _UIController;
 
     [HideInInspector] public EnemyManager spawner;
 
@@ -24,6 +25,7 @@ public class Goblin : MonoBehaviour
         {
             Die();
         }
+        _UIController.SetHealth(_CurrentHealth);
     }
     void Die()
     {

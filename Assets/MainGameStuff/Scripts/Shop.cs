@@ -32,6 +32,7 @@ public class Shop : MonoBehaviour
 
     public void UpgradeKnight()
     {
+        _PlayerGold._gold -= costKnight;
         _knight._damage += upgradeAmount;
         costKnight += upgradeCostIncrease;
     }

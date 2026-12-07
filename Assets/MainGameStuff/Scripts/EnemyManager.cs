@@ -33,12 +33,15 @@ public class EnemyManager : MonoBehaviour
     private int currentIndex = 0;
 
     private bool _isBossWave = false;
-    private float _bossTimer;
+    public float _bossTimer;
     private int _BossesTimeMult = 1;
     private bool _farmingModeActive = false;
+
+    private bool _bossTimerUp = false;
     void Start()
     {
         SpawnEnemy();
+        
     }
 
     void Update()
@@ -46,6 +49,10 @@ public class EnemyManager : MonoBehaviour
         if(_isBossWave && _CurrentActiveEnemy != null)
         {
             _bossTimer -= Time.deltaTime;
+            if (_bossTimerUp == true)
+            {
+                _UIController.SetBossTime();
+            }
 
             if (_bossTimer <= 0f)
             {
@@ -63,6 +70,8 @@ public class EnemyManager : MonoBehaviour
         {
             int bossIndex = Random.Range(0, _BossPrefabs.Count);
             EnemyToSpawn = _BossPrefabs[bossIndex];
+            _UIController.EnableLabel();
+            _bossTimerUp = true;
             if (MultiplyBossTime)
             {
                 _bossTimer = _BossTimeTotal * _BossesTimeMult;
@@ -96,9 +105,11 @@ public class EnemyManager : MonoBehaviour
         float waveMultipliar = wave * (_isBossWave ? _HealthMultiplier : 1f);
         _CurrentActiveEnemy._MaxHealth += 3 + (2 * wave);
         _CurrentActiveEnemy.spawner = this;
+        _CurrentActiveEnemy._UIController = _UIController;
 
         _CurrentActiveEnemy._playergold = _ToGoToGold;
-        
+        _UIController.SetHealth(_CurrentActiveEnemy._MaxHealth);
+
         foreach (Kight Hero in _Heros)
         {
             if (Hero != null)
@@ -115,6 +126,12 @@ public class EnemyManager : MonoBehaviour
             wave++;
         }
         SpawnEnemy();
+        _UIController.SetGold();
+        if (_bossTimerUp == true)
+        {
+            _UIController.DisableLabel();
+            _bossTimerUp = false;
+        }
     }
     private void OnBossTimeOut()
     {
@@ -128,6 +145,7 @@ public class EnemyManager : MonoBehaviour
 
         SpawnEnemy();
         _UIController.EnableButton();
+        _UIController.DisableLabel();
     }
 
     public void RetryBoss()

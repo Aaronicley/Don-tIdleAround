@@ -1,9 +1,15 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement name="Container" style="flex-grow: 1;">
-        <ui:Button text="Retry Boss" name="retryBossButton" style="background-color: rgb(255, 234, 0); border-top-width: 4px; border-right-width: 4px; border-bottom-width: 4px; border-left-width: 4px; margin-top: 100px; margin-right: 800px; margin-left: 800px; margin-bottom: 100px; font-size: 50px;"/>
+        <ui:Button text="Retry Boss" name="retryBossButton" style="background-color: rgb(255, 234, 0); border-top-width: 4px; border-right-width: 4px; border-bottom-width: 4px; border-left-width: 4px; margin-top: 100px; margin-right: 800px; margin-left: 800px; margin-bottom: 100px; font-size: 50px; left: 667px;"/>
+        <ui:Button text="UpGrade&#10;" name="UpGrade" style="height: 124px; left: 659px; top: 500px; background-color: rgb(0, 255, 22); width: 150px; right: 1841px; position: absolute;"/>
+        <ui:Label text="1" name="Cost" style="position: absolute; height: 48px; width: 86px; font-size: 30px; top: 535px; left: 577px; -unity-text-align: upper-center; color: rgb(18, 255, 0);"/>
+        <ui:Label text="Cost:" name="Label" style="position: absolute; font-size: 30px; color: rgb(26, 255, 0); top: 533px; left: 518px;"/>
+        <ui:Label text="60" name="EnemyHealth" style="font-size: 60px; color: rgb(255, 0, 0); position: absolute; top: 93px; left: 772px; -unity-text-align: upper-center;"/>
+        <ui:Label text="5" name="Damage" style="position: absolute; font-size: 45px; top: 364px; left: 985px; -unity-text-align: upper-center; color: rgb(255, 255, 255);"/>
+        <ui:Label text="Gold:" style="position: absolute; font-size: 30px; color: rgb(255, 250, 0); top: 19px; left: 26px;"/>
+        <ui:Label text="Damage:" style="font-size: 32px; color: rgb(255, 255, 255); position: absolute; top: 372px; left: 846px;"/>
+        <ui:Label text="5" name="Gold" style="-unity-text-align: upper-center; font-size: 30px; color: rgb(255, 233, 0); position: absolute; top: 20px; left: 114px;"/>
+        <ui:Label text="XX:XX" name="BossTimeLeft" style="position: absolute; top: 69px; left: 912px; font-size: 32px; color: rgb(159, 22, 22);"/>
     </ui:VisualElement>
-    <ui:VisualElement picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
-        <ui:Image source="project://database/Assets/MainGameStuff/Sprites/Kight.png?fileID=2800000&amp;guid=aedf4f5483b6d874a8d4c777f199259e&amp;type=3#Kight" style="width: 378px;"/>
-        <ui:Image source="project://database/Assets/MainGameStuff/Sprites/Archer.png?fileID=2800000&amp;guid=0bab198023b91304aa075dbe7ac4024c&amp;type=3#Archer" style="width: 378px;"/>
-    </ui:VisualElement>
+    <ui:VisualElement picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;"/>
 </ui:UXML>

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlyerGold : MonoBehaviour
 {
-    [SerializeField] int _gold = 0;
+    [SerializeField]  public int _gold = 0;
     [SerializeField] int _kills = 0;
     [SerializeField] int _bigKills = 0;
 
