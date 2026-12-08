@@ -4,9 +4,11 @@ public class Shop : MonoBehaviour
 {
     [SerializeField] PlyerGold _PlayerGold;
     [SerializeField] EnemyManager _Manager;
+    [SerializeField] GameHudController _GameHud;
     [SerializeField] Kight _knight;
     [SerializeField] Kight _archer;
     [SerializeField] Kight _wizard;
+    [SerializeField] AudioSource _upgradeSound;
 
     [Header("Knight")]
     public int costKnight = 3;
@@ -14,6 +16,7 @@ public class Shop : MonoBehaviour
 
     public int upgradeAmount = 1;
     public int upgradeMultiplier = 2;
+
 
     [Header("Archer")]
     public int UnlockArcher = 5;
@@ -29,12 +32,20 @@ public class Shop : MonoBehaviour
     public int UpgradeCostIncreaseWizard = 10;
     public int UpgradeAmountWizard = 5;
 
-
+    private void Start()
+    {
+        costKnight = GameData._Instance.knightCost;
+        _GameHud.SetCost();
+    }
     public void UpgradeKnight()
     {
         _PlayerGold._gold -= costKnight;
+        GameData._Instance.TotalGold -= costKnight;
         _knight._damage += upgradeAmount;
+        GameData._Instance.knightDamage += upgradeAmount;
         costKnight += upgradeCostIncrease;
+        GameData._Instance.knightCost += upgradeCostIncrease;
+        _upgradeSound.Play();
     }
 
     public void UpgradeArcher()

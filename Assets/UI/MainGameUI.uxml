@@ -10,6 +10,9 @@
         <ui:Label text="Damage:" style="font-size: 32px; color: rgb(255, 255, 255); position: absolute; top: 372px; left: 846px;"/>
         <ui:Label text="5" name="Gold" style="-unity-text-align: upper-center; font-size: 30px; color: rgb(255, 233, 0); position: absolute; top: 20px; left: 114px;"/>
         <ui:Label text="XX:XX" name="BossTimeLeft" style="position: absolute; top: 69px; left: 912px; font-size: 32px; color: rgb(159, 22, 22);"/>
+        <ui:Button text="ToMenu" name="ToMainMenu" style="width: 109px; position: absolute; height: 67px; top: 604px; left: 1769px;"/>
+        <ui:Label text="Kiils :" style="position: absolute; font-size: 30px; color: rgb(255, 255, 255); top: 56px; left: 30px;"/>
+        <ui:Label text="4&#10;" name="Kiils" style="position: absolute; height: 60px; width: 72px; font-size: 30px; top: 55px; left: 90px; color: rgb(255, 255, 255); -unity-text-align: upper-center;"/>
     </ui:VisualElement>
     <ui:VisualElement picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;"/>
 </ui:UXML>

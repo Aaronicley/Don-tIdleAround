@@ -23,6 +23,10 @@ public class EnemyManager : MonoBehaviour
     [SerializeField]public PlyerGold _ToGoToGold;
 
     [SerializeField] public GameHudController _UIController;
+
+    [SerializeField] public AudioSource _deathSound;
+
+    [SerializeField] public AudioSource _bossescapesound;
         
 
     private Goblin _CurrentActiveEnemy; 
@@ -33,7 +37,7 @@ public class EnemyManager : MonoBehaviour
     private int currentIndex = 0;
 
     private bool _isBossWave = false;
-    public float _bossTimer;
+    public float _bossTimer = 999f;
     private int _BossesTimeMult = 1;
     private bool _farmingModeActive = false;
 
@@ -70,8 +74,6 @@ public class EnemyManager : MonoBehaviour
         {
             int bossIndex = Random.Range(0, _BossPrefabs.Count);
             EnemyToSpawn = _BossPrefabs[bossIndex];
-            _UIController.EnableLabel();
-            _bossTimerUp = true;
             if (MultiplyBossTime)
             {
                 _bossTimer = _BossTimeTotal * _BossesTimeMult;
@@ -81,6 +83,8 @@ public class EnemyManager : MonoBehaviour
                 _bossTimer = _BossTimeTotal;
             }
             Debug.Log("Boss Wave " + wave + "Time Left" + _bossTimer);
+            _UIController.EnableLabel();
+            _bossTimerUp = true;
         }
         else
         {
@@ -127,11 +131,13 @@ public class EnemyManager : MonoBehaviour
         }
         SpawnEnemy();
         _UIController.SetGold();
+        _UIController.Setkills();
         if (_bossTimerUp == true)
         {
             _UIController.DisableLabel();
             _bossTimerUp = false;
         }
+        _deathSound.Play();
     }
     private void OnBossTimeOut()
     {
@@ -146,6 +152,8 @@ public class EnemyManager : MonoBehaviour
         SpawnEnemy();
         _UIController.EnableButton();
         _UIController.DisableLabel();
+
+        _bossescapesound.Play();
     }
 
     public void RetryBoss()

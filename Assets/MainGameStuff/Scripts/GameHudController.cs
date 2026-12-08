@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.SceneManagement;
 
 public class GameHudController : MonoBehaviour
 {
@@ -7,6 +8,8 @@ public class GameHudController : MonoBehaviour
     [SerializeField] private Shop _Shop;
     [SerializeField] private Kight _kight;
     [SerializeField] private PlyerGold _Wallet;
+    [SerializeField] private string _MainMenu;
+    [SerializeField] public AudioSource _track;
     private UIDocument _UIDocument;
     private VisualElement _visualelemnt;
     private Button _retryBossButton;
@@ -16,6 +19,9 @@ public class GameHudController : MonoBehaviour
     private Label _Dmage;
     private Label _Gold;
     private Label _BossTimeLeft;
+    private Label _killCounter;
+    private Button _MenuButton;
+    
 
     private void Awake()
     {
@@ -44,6 +50,14 @@ public class GameHudController : MonoBehaviour
 
         _BossTimeLeft = _visualelemnt
             .Q("BossTimeLeft") as Label;
+        
+        _killCounter = _visualelemnt
+            .Q("Kiils") as Label;
+
+        _MenuButton = _visualelemnt
+            .Q("ToMainMenu") as Button;
+
+        _track.GetComponent<AudioSource>();
     }
 
     private void Start()
@@ -53,6 +67,19 @@ public class GameHudController : MonoBehaviour
         SetCost();
         SetDmage();
         SetGold();
+
+    }
+
+    private void Update()
+    {
+        if (_track == null) return;
+        else
+        {
+            if (_track.volume <= 0.35)
+            {
+                StartMusic();
+            }
+        }
     }
 
     public void DisableButton()
@@ -79,6 +106,8 @@ public class GameHudController : MonoBehaviour
         _retryBossButton.RegisterCallback<ClickEvent>(RetryBossClick);
 
         _upgrade.RegisterCallback<ClickEvent>(Upgrade);
+
+        _MenuButton.RegisterCallback<ClickEvent>(toMenu);
     }
 
     private void OnDisable()
@@ -86,6 +115,8 @@ public class GameHudController : MonoBehaviour
         _retryBossButton.UnregisterCallback<ClickEvent>(RetryBossClick);
 
         _upgrade.UnregisterCallback<ClickEvent>(Upgrade);
+
+        _MenuButton.UnregisterCallback<ClickEvent>(toMenu);
     }
 
     private void RetryBossClick(ClickEvent evt)
@@ -107,7 +138,7 @@ public class GameHudController : MonoBehaviour
             Debug.Log("not enough Gold!");
         }
     }
-    private void SetCost()
+    public void SetCost()
     {
         _Cost.text = _Shop.costKnight.ToString();
     }
@@ -127,5 +158,18 @@ public class GameHudController : MonoBehaviour
     public void SetBossTime()
     {
         _BossTimeLeft.text = _Manager._bossTimer.ToString();
+    }
+    public void Setkills()
+    {
+        _killCounter.text = _Wallet._kills.ToString();
+    }
+    public void toMenu(ClickEvent evt)
+    {
+        SceneManager.LoadScene(_MainMenu);
+    }
+
+    public void StartMusic()
+    {
+        _track.volume += 0.001f;
     }
 }

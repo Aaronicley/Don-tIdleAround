@@ -136,7 +136,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca753e3befe209f4486bf5a9cf6a4a4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Goblin
-  _MaxHealth: 5
+  _MaxHealth: 2
   _Gold: 1
   _playergold: {fileID: 0}
+  _UIController: {fileID: 0}
   spawner: {fileID: 0}

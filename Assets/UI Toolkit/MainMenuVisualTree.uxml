@@ -1,8 +1,11 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/USs/MainMenuStyle.uss?fileID=7433441132597879392&amp;guid=bb358ae88bc497f4489449e58a07e227&amp;type=3#MainMenuStyle"/>
     <ui:VisualElement name="Container" style="flex-grow: 1; background-color: rgb(135, 217, 134);">
-        <ui:Label text="Don&apos;t Idle Around" name="Header" class="header" style="top: 100px;"/>
+        <ui:Label text="Idle Ike The Knight" name="Header" class="header" style="top: 100px;"/>
         <ui:Button text="Play" name="Play" class="Button" style="font-size: 40px; top: 200px;"/>
+        <ui:Button text="Reset" name="Reset" class="Button" style="top: 245px; font-size: 40px;"/>
         <ui:Button text="Quit&#10;" name="Quit" class="Button" style="top: 300px; font-size: 40px;"/>
+        <ui:Label text="Gold :" style="font-size: 30px; position: absolute; height: 52px; width: 79px; top: 10px; left: 16px; color: rgb(255, 219, 0);"/>
+        <ui:Label text="1" name="Gold" style="font-size: 30px; position: absolute; top: 10px; left: 115px; color: rgb(255, 245, 0); -unity-text-align: upper-center;"/>
     </ui:VisualElement>
 </ui:UXML>

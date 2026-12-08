@@ -35,8 +35,6 @@ public class Goblin : MonoBehaviour
             _playergold.AddKill(1);
         }
 
-        Debug.Log(gameObject.name + "died");
-
         if(spawner != null)
         {
             spawner.OnEnemyIsDead();
